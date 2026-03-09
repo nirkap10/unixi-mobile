@@ -7,7 +7,7 @@ interface QRPayload {
   qr_token: string;
 }
 
-interface UserInfo {
+export interface UserInfo {
   user_id: string;
   full_name: string;
   email: string;
@@ -21,17 +21,27 @@ interface UserInfo {
 // --- Axios client ---
 
 const client = axios.create({
-  baseURL: 'http://localhost:8080',
+  baseURL: 'http://10.0.2.2:8080',
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// --- API call ---
+// --- Types ---
 
-async function resolveQR(qr_token: string): Promise<UserInfo> {
+interface AuthResponse {
+  authenticated: boolean;
+}
+
+// --- API calls ---
+
+export async function resolveQR(qr_token: string): Promise<UserInfo> {
   const response = await client.post<UserInfo>('/qr/resolve', { qr_token });
   return response.data;
 }
 
-resolveQR('qr_demo_1').then(console.log).catch(console.error);
+export async function validateAuth(user_id: string, password: string): Promise<AuthResponse> {
+  const response = await client.post<AuthResponse>('/auth/validate', { user_id, password });
+  return response.data;
+}
+
