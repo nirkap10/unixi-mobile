@@ -26,8 +26,15 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "scheme": "unixi",
     "plugins": [
       "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to scan QR codes."
+        }
+      ],
       "expo-localization",
       "expo-secure-store"
     ]
