@@ -3,9 +3,8 @@ import { Platform } from 'react-native';
 
 // --- Types ---
 
-interface QRPayload {
-  url: string;
-  qr_token: string;
+interface AuthResponse {
+  authenticated: boolean;
 }
 
 export interface UserInfo {
@@ -32,11 +31,7 @@ const client = axios.create({
   },
 });
 
-// --- Types ---
 
-interface AuthResponse {
-  authenticated: boolean;
-}
 
 // --- API calls ---
 

@@ -18,6 +18,19 @@ export default function AuthScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
+  function handleFailedAttempt() {
+    const newAttempts = attempts + 1;
+    if (newAttempts >= MAX_ATTEMPTS) {
+      router.dismissAll();
+      router.replace({ pathname: '/' });
+    } else {
+      router.push({
+        pathname: '/error',
+        params: { user: JSON.stringify(user), attempts: newAttempts },
+      });
+    }
+  }
+
   async function handleLogin() {
     setLoading(true);
     try {
@@ -28,28 +41,10 @@ export default function AuthScreen() {
           params: { user: JSON.stringify(user) },
         });
       } else {
-        const newAttempts = attempts + 1;
-        if (newAttempts >= MAX_ATTEMPTS) {
-          router.dismissAll();
-          router.replace({ pathname: '/' });
-        } else {
-          router.push({
-            pathname: '/error',
-            params: { user: JSON.stringify(user), attempts: newAttempts },
-          });
-        }
+        handleFailedAttempt();
       }
     } catch {
-      const newAttempts = attempts + 1;
-      if (newAttempts >= MAX_ATTEMPTS) {
-        router.dismissAll();
-        router.replace({ pathname: '/' });
-      } else {
-        router.push({
-          pathname: '/error',
-          params: { user: JSON.stringify(user), attempts: newAttempts },
-        });
-      }
+      handleFailedAttempt();
     } finally {
       setLoading(false);
     }

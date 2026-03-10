@@ -1,16 +1,6 @@
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-
-interface UserInfo {
-  user_id: string;
-  full_name: string;
-  email: string;
-  company: string;
-  department: string;
-  account_status: string;
-  account_creation_date: string;
-  last_login_time: string;
-}
+import { UserInfo } from '../../src/api/qr';
 
 export default function HomeScreen() {
   const { user: userParam } = useLocalSearchParams();
