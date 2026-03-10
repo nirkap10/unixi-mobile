@@ -35,7 +35,8 @@ To run the tests:
 
 1. Run the backend
 2. Run emulator
-3. powershell -ExecutionPolicy Bypass -File e2e/run_tests.ps1
+3. Run npx expo start
+4. powershell -ExecutionPolicy Bypass -File e2e/run_tests.ps1
 
 ## Decisions made:
 
