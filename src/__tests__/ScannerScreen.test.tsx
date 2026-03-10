@@ -29,7 +29,7 @@ jest.mock('react-native-svg', () => {
   };
 });
 
-import ScannerScreen from '../../app/index';
+import ScannerScreen, { QR_INPUT_PLACEHOLDER } from '../../app/index';
 import { resolveQR } from '../api/qr';
 
 const mockResolveQR = resolveQR as jest.Mock;
@@ -57,20 +57,20 @@ describe('ScannerScreen — handleSubmit', () => {
 
   it('button is disabled when the input is only whitespace', () => {
     const { getByTestId, getByPlaceholderText } = render(<ScannerScreen />);
-    fireEvent.changeText(getByPlaceholderText('e.g. qr_demo_1'), '   ');
+    fireEvent.changeText(getByPlaceholderText(QR_INPUT_PLACEHOLDER), '   ');
     expect(getByTestId('submit-button').props.accessibilityState?.disabled).toBe(true);
   });
 
   it('button becomes enabled when a valid token is typed', () => {
     const { getByTestId, getByPlaceholderText } = render(<ScannerScreen />);
-    fireEvent.changeText(getByPlaceholderText('e.g. qr_demo_1'), 'token-abc');
+    fireEvent.changeText(getByPlaceholderText(QR_INPUT_PLACEHOLDER), 'token-abc');
     expect(getByTestId('submit-button').props.accessibilityState?.disabled).toBeFalsy();
   });
 
   it('calls resolveQR with the trimmed token', async () => {
     mockResolveQR.mockResolvedValue(mockUser);
     const { getByPlaceholderText, getByText } = render(<ScannerScreen />);
-    fireEvent.changeText(getByPlaceholderText('e.g. qr_demo_1'), '  token-abc  ');
+    fireEvent.changeText(getByPlaceholderText(QR_INPUT_PLACEHOLDER), '  token-abc  ');
     fireEvent.press(getByText('Continue'));
     await waitFor(() => expect(mockResolveQR).toHaveBeenCalledWith('token-abc'));
   });
@@ -78,7 +78,7 @@ describe('ScannerScreen — handleSubmit', () => {
   it('navigates to /auth with user JSON on success', async () => {
     mockResolveQR.mockResolvedValue(mockUser);
     const { getByPlaceholderText, getByText } = render(<ScannerScreen />);
-    fireEvent.changeText(getByPlaceholderText('e.g. qr_demo_1'), 'token-abc');
+    fireEvent.changeText(getByPlaceholderText(QR_INPUT_PLACEHOLDER), 'token-abc');
     fireEvent.press(getByText('Continue'));
     await waitFor(() =>
       expect(mockPush).toHaveBeenCalledWith({
@@ -92,7 +92,7 @@ describe('ScannerScreen — handleSubmit', () => {
     mockResolveQR.mockRejectedValue(new Error('Not found'));
     const alertSpy = jest.spyOn(Alert, 'alert');
     const { getByPlaceholderText, getByText } = render(<ScannerScreen />);
-    fireEvent.changeText(getByPlaceholderText('e.g. qr_demo_1'), 'bad-token');
+    fireEvent.changeText(getByPlaceholderText(QR_INPUT_PLACEHOLDER), 'bad-token');
     fireEvent.press(getByText('Continue'));
     await waitFor(() =>
       expect(alertSpy).toHaveBeenCalledWith('Error', 'QR token not found. Try again.')

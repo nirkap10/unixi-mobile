@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { Platform } from 'react-native';
 
 // --- Types ---
 
@@ -20,8 +21,12 @@ export interface UserInfo {
 
 // --- Axios client ---
 
+const BASE_URL = Platform.OS === 'android'
+  ? 'http://10.0.2.2:8080'
+  : 'http://localhost:8080';
+
 const client = axios.create({
-  baseURL: 'http://10.0.2.2:8080',
+  baseURL: BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },

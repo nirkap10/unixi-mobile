@@ -7,6 +7,8 @@ import { useRouter } from 'expo-router';
 import { resolveQR } from '../src/api/qr';
 import UnixiLogo from '../src/components/UnixiLogo';
 
+export const QR_INPUT_PLACEHOLDER = 'enter the QR token';
+
 export default function ScannerScreen() {
   const router = useRouter();
   const [qrToken, setQrToken] = useState('');
@@ -36,7 +38,7 @@ export default function ScannerScreen() {
 
       <TextInput
         style={styles.input}
-        placeholder="e.g. qr_demo_1"
+        placeholder={QR_INPUT_PLACEHOLDER}
         value={qrToken}
         onChangeText={setQrToken}
         autoCapitalize="none"
